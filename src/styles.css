@@ -97,6 +97,9 @@ canvas {
   display: block;
   max-width: 100%;
 }
+img {
+  height: auto;
+}
 
 :root {
   color-scheme: light;
@@ -719,6 +722,8 @@ main:has([data-paused="true"]) .ribbon > div,
   object-fit: cover;
   margin-top: 55px;
   width: 72%;
+  height: auto;
+  flex: none;
 }
 .story p {
   margin-bottom: 24px;
