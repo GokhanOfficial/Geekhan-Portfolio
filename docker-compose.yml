@@ -1,0 +1,21 @@
+services:
+  geekhan:
+    build: .
+    image: geekhan-web:latest
+    container_name: ${CONTAINER_NAME:-geekhan-web}
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: ${APP_PORT:-6677}
+      HOST: 0.0.0.0
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-6677}:${APP_PORT:-6677}"
+    networks:
+      - default
+      - traefik-proxy
+
+networks:
+  traefik-proxy:
+    external: true

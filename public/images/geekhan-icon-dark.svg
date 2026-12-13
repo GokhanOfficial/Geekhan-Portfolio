@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img">
+  <title>geekhan — Neuro-Synapse</title>
+  <style>.s{display:none}@media (max-width:36px){.s{display:inline}.f{display:none}}</style>
+  <defs>
+    <linearGradient id="t" x1="34" y1="0" x2="94" y2="128" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1a3479"/><stop offset="1" stop-color="#0c183d"/></linearGradient>
+    <linearGradient id="l" x1="30" y1="15" x2="56" y2="113" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9d3ff"/></linearGradient>
+    <linearGradient id="r" x1="74" y1="15" x2="100" y2="113" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93e2ff"/><stop offset="1" stop-color="#2f97ff"/></linearGradient>
+    <radialGradient id="g" cx="64" cy="60" r="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#34e0a1" stop-opacity=".6"/><stop offset="1" stop-color="#34e0a1" stop-opacity="0"/></radialGradient>
+    <clipPath id="k"><path d="M44 0H84C115 0 128 13 128 44V84C128 115 115 128 84 128H44C13 128 0 115 0 84V44C0 13 13 0 44 0Z"/></clipPath>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path fill="#fff" d="M0 0h128v128H0z"/>
+      <g stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M31.5 29.5C36 33 41 33 44 37C46 40 46 42.5 45 45.5M47 12C47 19 51 23 51 29.5M19.3 73.2C25 73 28 79.5 34 82.5C41 86 47 82.5 50 76M28.9 95.5C34 95 39 91 45 94M64 89C57 89 54 92 54 97.5C54 101 52 104 49.5 105.5"/>
+        <path d="M64 38H74.5L83 29.5M106 27 92 41M64 83H92M64 98H82"/>
+        <path d="M64 60C56 60 53 54.5 47.5 54.5C42.5 54.5 41 58.5 43 62.5C45.7 67.5 43 73 37 73S28.3 67.5 31 62.5C33 58.5 31.5 54.5 27 53.5C22.5 52.5 19 51 13 47.5M64 60H80.5V72H95.5V56L104 47.5H116" stroke-width="5"/>
+      </g>
+      <g fill="#000"><circle cx="83.5" cy="29" r="4.6"/><circle cx="91.5" cy="41.5" r="4.6"/><circle cx="93.5" cy="83" r="4.6"/><circle cx="82.5" cy="98" r="4.6"/><circle cx="64" cy="60" r="13.5"/></g>
+    </mask>
+    <mask id="n" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path fill="#fff" d="M0 0h128v128H0z"/>
+      <path d="M31.5 29.5C38 31 43 34 44 41M13 47.5C25 49 27 60 35 64C41 67 46 60 64 60M28.9 95.5C35 88 42 86 47 91M64 60H82V74H97V56L105 47.5H118M106 25 91 40M64 92H86" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#000"><circle cx="90" cy="41" r="6.5"/><circle cx="88" cy="92" r="6.5"/><circle cx="64" cy="60" r="18"/></g>
+    </mask>
+  </defs>
+  <path d="M44 0H84C115 0 128 13 128 44V84C128 115 115 128 84 128H44C13 128 0 115 0 84V44C0 13 13 0 44 0Z" fill="url(#t)"/>
+  <path d="M44 0H84C115 0 128 13 128 44V84C128 115 115 128 84 128H44C13 128 0 115 0 84V44C0 13 13 0 44 0Z" clip-path="url(#k)" stroke="#8fb4ff" stroke-opacity=".5" stroke-width="5"/>
+  <g class="f">
+    <circle cx="64" cy="60" r="32" fill="url(#g)"/>
+    <g mask="url(#m)">
+      <path d="M61 22C61 17.5 57.5 15 52.5 15C42 15 33 20 31.5 29.5A14 14 0 0 0 20.6 49.2A14.9 14.9 0 0 0 19.3 73.2A15.1 15.1 0 0 0 28.9 95.5C30.5 106 40 113 52 113C57.5 113 61 110.5 61 106Z" fill="url(#l)"/>
+      <path d="M69 17H86L109 40V88L86 111H69Z" fill="url(#r)" stroke="url(#r)" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <circle cx="64" cy="60" r="8.6" fill="#34e0a1"/>
+    <circle cx="64" cy="60" r="3.4" fill="#ffffff"/>
+  </g>
+  <g class="s" display="none">
+    <g transform="translate(-7.7 -7.7) scale(1.12)">
+      <g mask="url(#n)">
+        <path d="M61 22C61 17.5 57.5 15 52.5 15C42 15 33 20 31.5 29.5A14 14 0 0 0 20.6 49.2A14.9 14.9 0 0 0 19.3 73.2A15.1 15.1 0 0 0 28.9 95.5C30.5 106 40 113 52 113C57.5 113 61 110.5 61 106Z" fill="url(#l)"/>
+        <path d="M69 17H86L109 40V88L86 111H69Z" fill="url(#r)" stroke="url(#r)" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <circle cx="64" cy="60" r="12" fill="#34e0a1"/>
+    </g>
+  </g>
+</svg>
