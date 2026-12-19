@@ -15,7 +15,7 @@ import sans from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-50
 import appCss from "../styles.css?url";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { LangProvider, useLang } from "@/lib/lang";
-import { routeMeta } from "@/data/site";
+import { ogImage, routeMeta } from "@/data/site";
 
 function NotFoundComponent() {
   const { lang } = useLang();
@@ -93,9 +93,16 @@ export const Route = createRootRoute({
       { property: "og:site_name", content: "geekhan" },
       { property: "og:locale", content: "tr_TR" },
       { property: "og:locale:alternate", content: "en_US" },
-      { property: "og:image", content: "https://geekhan.com/images/profile-cartoon.webp" },
-      { property: "og:image:alt", content: "Gökhan Tekyıldırım" },
-      { name: "twitter:image", content: "https://geekhan.com/images/profile-cartoon.webp" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:image", content: ogImage },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Gökhan Tekyıldırım — İntörn doktor ve yazılım geliştirici",
+      },
+      { name: "twitter:image", content: ogImage },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

@@ -62,6 +62,7 @@ export const projects: Project[] = [
   {
     name: "CaloriX",
     icon: Apple,
+    live: "https://calorix.geekhan.com",
     repo: github + "/CaloriX",
     text: {
       tr: "Öğünleri tek tek yazmak yerine fotoğraftan veya kısa nottan tanıyan kişisel beslenme günlüğü. Kalori, makro ve su takibini Android için Flutter uygulamasıyla bir araya getiriyor.",

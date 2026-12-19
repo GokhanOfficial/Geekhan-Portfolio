@@ -19,6 +19,9 @@ export function LangProvider({ children }: { children: ReactNode }) {
         setLangState(stored);
         return;
       }
+      // Crawlers render with an English UA; keep them on the server-rendered
+      // Turkish page so the indexed text matches the HTML, lang and meta.
+      if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
       // No saved preference yet: follow the browser language.
       // Turkish browsers see Turkish, everything else falls back to English.
       const candidates = [...(navigator.languages ?? []), navigator.language];

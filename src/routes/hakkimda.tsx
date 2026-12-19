@@ -1,10 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLang } from "@/lib/lang";
-import { orcid, orcidId, pageHead } from "@/data/site";
+import { jsonLd, orcid, orcidId, pageHead, personId, siteUrl, websiteId } from "@/data/site";
 
 export const Route = createFileRoute("/hakkimda")({
-  head: () => pageHead("/hakkimda"),
+  head: () => ({
+    ...pageHead("/hakkimda"),
+    scripts: [
+      jsonLd({
+        "@type": "ProfilePage",
+        url: siteUrl + "/hakkimda",
+        isPartOf: { "@id": websiteId },
+        mainEntity: { "@id": personId },
+      }),
+    ],
+  }),
   component: About,
 });
 

@@ -3,37 +3,53 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Anatomy } from "@/components/Anatomy";
 import { Projects } from "@/components/Projects";
-import { topics, email, github, telegram, orcid, pageHead } from "@/data/site";
+import {
+  topics,
+  email,
+  github,
+  telegram,
+  orcid,
+  orcidId,
+  pageHead,
+  jsonLd,
+  personId,
+  siteUrl,
+  websiteNode,
+} from "@/data/site";
 import { useLang } from "@/lib/lang";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead("/"),
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Gökhan Tekyıldırım",
-          alternateName: "geekhan",
-          url: "https://geekhan.com",
-          image: "https://geekhan.com/images/profile-cartoon.webp",
-          jobTitle: "İntörn doktor ve yazılım geliştirici",
-          affiliation: {
-            "@type": "EducationalOrganization",
-            name: "Sivas Cumhuriyet Üniversitesi Tıp Fakültesi",
+      jsonLd({
+        "@graph": [
+          websiteNode,
+          {
+            "@type": "Person",
+            "@id": personId,
+            name: "Gökhan Tekyıldırım",
+            alternateName: "geekhan",
+            url: siteUrl,
+            image: siteUrl + "/images/profile-cartoon.webp",
+            jobTitle: "İntörn doktor ve yazılım geliştirici",
+            affiliation: {
+              "@type": "EducationalOrganization",
+              name: "Sivas Cumhuriyet Üniversitesi Tıp Fakültesi",
+              sameAs: "https://www.cumhuriyet.edu.tr",
+            },
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Sivas",
+              addressCountry: "TR",
+            },
+            email: "mailto:" + email,
+            identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: orcidId },
+            sameAs: [github, telegram, orcid],
+            knowsAbout: topics.tr,
           },
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Sivas",
-            addressCountry: "TR",
-          },
-          email: "mailto:" + email,
-          sameAs: [github, telegram, orcid],
-          knowsAbout: topics.tr,
-        }),
-      },
+        ],
+      }),
     ],
   }),
   component: Home,

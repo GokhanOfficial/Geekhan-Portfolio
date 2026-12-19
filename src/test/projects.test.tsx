@@ -17,7 +17,7 @@ it("preserves the seven projects, their live sites and case-sensitive repository
     ["SivasYemek", "https://yemek.geekhan.com", github + "/SivasYemek"],
     ["TelegramDrive", "https://drive.geekhan.com", github + "/telegramdrive"],
     ["GeekGameLibrary", "https://games.geekhan.com", github + "/GeekGameLibrary"],
-    ["CaloriX", github + "/CaloriX"],
+    ["CaloriX", "https://calorix.geekhan.com", github + "/CaloriX"],
     ["DropFile", "https://tmp.geekhan.com", github + "/DropFile"],
     ["Distilla", "https://distilla.geekhan.com", github + "/Distilla"],
   ]);

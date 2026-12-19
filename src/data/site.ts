@@ -9,6 +9,11 @@ export const telegram = "https://t.me/LanceBishop";
 export const telegramHandle = "@LanceBishop";
 export const drive = "https://drive.geekhan.com";
 
+export const siteUrl = "https://geekhan.com";
+export const ogImage = siteUrl + "/images/og.jpg";
+export const personId = siteUrl + "/#person";
+export const websiteId = siteUrl + "/#website";
+
 export const topics: Record<Lang, string[]> = {
   tr: [
     "Nöroşirürji",
@@ -81,7 +86,7 @@ export const routeMeta: Record<string, Record<Lang, { title: string; description
 
 export function pageHead(path: string) {
   const { title, description } = routeMeta[path]!.tr;
-  const url = "https://geekhan.com" + path;
+  const url = siteUrl + path;
   return {
     meta: [
       { title },
@@ -95,3 +100,20 @@ export function pageHead(path: string) {
     links: [{ rel: "canonical", href: url }],
   };
 }
+
+/** JSON-LD `<script>` entry for a route's head(). */
+export function jsonLd(data: Record<string, unknown>) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({ "@context": "https://schema.org", ...data }),
+  };
+}
+
+export const websiteNode = {
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: siteUrl,
+  name: "geekhan",
+  inLanguage: "tr-TR",
+  publisher: { "@id": personId },
+};
