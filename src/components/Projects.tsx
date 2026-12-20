@@ -15,19 +15,25 @@ export function Projects({ limit, headingLevel = "h2" }: ProjectsProps) {
       {projects.slice(0, limit).map(({ name, live, repo, text, icon: Icon }) => (
         <article className="project-item" key={name}>
           <Heading className="project-title">
-            <Icon strokeWidth={1.4} />
+            <Icon strokeWidth={1.4} aria-hidden="true" />
             {name}
           </Heading>
           <p>{text[lang]}</p>
           <div className="project-links">
             {live && (
               <a className="project-live" href={live}>
-                {new URL(live).hostname} <ArrowUpRight size={17} />
+                {new URL(live).hostname} <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             )}
-            <a className="project-repo" href={repo}>
-              GitHub <ArrowUpRight size={17} />
-            </a>
+            {repo && (
+              <a
+                className="project-repo"
+                href={repo}
+                aria-label={lang === "tr" ? `${name} GitHub deposu` : `${name} GitHub repository`}
+              >
+                GitHub <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </article>
       ))}

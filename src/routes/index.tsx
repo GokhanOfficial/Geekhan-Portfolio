@@ -1,66 +1,59 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Anatomy } from "@/components/Anatomy";
 import { Projects } from "@/components/Projects";
 import {
-  topics,
   email,
-  github,
-  telegram,
-  orcid,
-  orcidId,
+  localizedPath,
+  pageGraph,
   pageHead,
-  jsonLd,
+  pagePaths,
   personId,
+  routeMeta,
   siteUrl,
-  websiteNode,
+  topics,
+  websiteId,
 } from "@/data/site";
-import { useLang } from "@/lib/lang";
+import { useLang, type Lang } from "@/lib/lang";
+
+export function homeHead(lang: Lang) {
+  const path = pagePaths.home[lang];
+  const url = siteUrl + path;
+  const { title, description } = routeMeta.home[lang];
+  return {
+    ...pageHead("home", lang),
+    scripts: [
+      pageGraph(lang, [
+        {
+          "@type": "WebPage",
+          "@id": url + "#webpage",
+          url,
+          name: title,
+          description,
+          inLanguage: lang === "tr" ? "tr-TR" : "en-US",
+          isPartOf: { "@id": websiteId },
+          about: { "@id": personId },
+          mainEntity: { "@id": personId },
+        },
+      ]),
+    ],
+  };
+}
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead("/"),
-    scripts: [
-      jsonLd({
-        "@graph": [
-          websiteNode,
-          {
-            "@type": "Person",
-            "@id": personId,
-            name: "Gökhan Tekyıldırım",
-            alternateName: "geekhan",
-            url: siteUrl,
-            image: siteUrl + "/images/profile-cartoon.webp",
-            jobTitle: "İntörn doktor ve yazılım geliştirici",
-            affiliation: {
-              "@type": "EducationalOrganization",
-              name: "Sivas Cumhuriyet Üniversitesi Tıp Fakültesi",
-              sameAs: "https://www.cumhuriyet.edu.tr",
-            },
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Sivas",
-              addressCountry: "TR",
-            },
-            email: "mailto:" + email,
-            identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: orcidId },
-            sameAs: [github, telegram, orcid],
-            knowsAbout: topics.tr,
-          },
-        ],
-      }),
-    ],
-  }),
+  head: () => homeHead("tr"),
   component: Home,
 });
 
-function Home() {
+export function Home() {
   const { lang } = useLang();
   const tr = lang === "tr";
   const ribbonRef = useRef<HTMLDivElement>(null);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    setHydrated(true);
     const el = ribbonRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
@@ -82,7 +75,9 @@ function Home() {
               width="50"
               height="50"
               decoding="async"
-              src="/images/profile-cartoon.webp"
+              src="/images/profile-cartoon-100.webp"
+              srcSet="/images/profile-cartoon-100.webp 100w, /images/profile-cartoon-360.webp 360w"
+              sizes="50px"
               alt=""
             />
             {tr ? "Merhaba, ben" : "Hi, I’m"}
@@ -100,13 +95,13 @@ function Home() {
               : "I’m a medical intern in Sivas, Türkiye, with a special interest in neurosurgery. I’ve been writing software since 2018."}
           </p>
           <div className="actions">
-            <Link className="pill" to="/hakkimda">
+            <Link className="pill" to={localizedPath("about", lang)}>
               {tr ? "Hakkımda" : "About me"}
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <Link className="under" to="/projeler">
+            <Link className="under" to={localizedPath("projects", lang)}>
               {tr ? "Projelerim" : "My projects"}
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -114,7 +109,7 @@ function Home() {
       </section>
       <div className="wrap lower-page">
         <div ref={ribbonRef} className="ribbon" aria-hidden="true">
-          {[0, 1].map((n) => (
+          {(hydrated ? [0, 1] : [0]).map((n) => (
             <div key={n}>
               {topics[lang].map((t) => (
                 <span key={t}>
@@ -128,9 +123,9 @@ function Home() {
         <section className="selection">
           <div className="section-head">
             <h2>{tr ? "Projelerim" : "My projects"}</h2>
-            <Link className="under" to="/projeler">
+            <Link className="under" to={localizedPath("projects", lang)}>
               {tr ? "Tüm projeler" : "All projects"}
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
           <Projects limit={2} headingLevel="h3" />
@@ -142,11 +137,11 @@ function Home() {
           </h2>
           <a className="under" href={"mailto:" + email}>
             {email}
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </a>
-          <Link className="under" to="/iletisim">
+          <Link className="under" to={localizedPath("contact", lang)}>
             {tr ? "Diğer iletişim kanalları" : "Other ways to reach me"}
-            <ArrowRight size={17} />
+            <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </section>
       </div>

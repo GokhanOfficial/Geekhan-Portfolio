@@ -1,25 +1,53 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useLang } from "@/lib/lang";
-import { jsonLd, orcid, orcidId, pageHead, personId, siteUrl, websiteId } from "@/data/site";
+import { useLang, type Lang } from "@/lib/lang";
+import {
+  breadcrumbList,
+  localizedPath,
+  orcid,
+  orcidId,
+  pageGraph,
+  pageHead,
+  pagePaths,
+  personId,
+  routeMeta,
+  siteUrl,
+  websiteId,
+} from "@/data/site";
+
+export function aboutHead(lang: Lang) {
+  const path = pagePaths.about[lang];
+  const url = siteUrl + path;
+  const { title, description } = routeMeta.about[lang];
+  return {
+    ...pageHead("about", lang),
+    scripts: [
+      pageGraph(lang, [
+        {
+          "@type": "ProfilePage",
+          "@id": url + "#profilepage",
+          url,
+          name: title,
+          description,
+          inLanguage: lang === "tr" ? "tr-TR" : "en-US",
+          isPartOf: { "@id": websiteId },
+          breadcrumb: { "@id": url + "#breadcrumb" },
+          mainEntity: { "@id": personId },
+        },
+        breadcrumbList("about", lang),
+      ]),
+    ],
+  };
+}
 
 export const Route = createFileRoute("/hakkimda")({
-  head: () => ({
-    ...pageHead("/hakkimda"),
-    scripts: [
-      jsonLd({
-        "@type": "ProfilePage",
-        url: siteUrl + "/hakkimda",
-        isPartOf: { "@id": websiteId },
-        mainEntity: { "@id": personId },
-      }),
-    ],
-  }),
+  head: () => aboutHead("tr"),
   component: About,
 });
 
-function About() {
-  const tr = useLang().lang === "tr";
+export function About() {
+  const { lang } = useLang();
+  const tr = lang === "tr";
   return (
     <article className="wrap inside about">
       <div>
@@ -28,9 +56,12 @@ function About() {
           <span>.</span>
         </h1>
         <img
-          src="/images/profile-cartoon.webp"
+          src="/images/profile-cartoon-360.webp"
+          srcSet="/images/profile-cartoon-360.webp 360w, /images/profile-cartoon.webp 800w"
+          sizes="(max-width: 800px) 180px, 360px"
           width="360"
           height="360"
+          fetchPriority="high"
           decoding="async"
           alt="Gökhan Tekyıldırım"
         />
@@ -51,9 +82,9 @@ function About() {
             ? "Tıp okurken yazdığım programların bir kısmı kendi derslerimle ilgili. Son zamanlarda nöroanatomi için açık kaynaklı araçlar geliştiriyor, büyük dil modellerinin tıp eğitiminde nasıl kullanılabileceğini araştırıyorum."
             : "Some of the software I’ve written in medical school grew out of my own study habits. Lately I’ve been building open-source tools for neuroanatomy and exploring how large language models fit into medical education."}
         </p>
-        <Link to="/projeler" className="under">
+        <Link to={localizedPath("projects", lang)} className="under">
           {tr ? "Projelerim" : "My projects"}
-          <ArrowRight size={17} />
+          <ArrowRight size={17} aria-hidden="true" />
         </Link>
         <h2>{tr ? "İlk araştırmam" : "My first research project"}</h2>
         <p>
@@ -63,7 +94,7 @@ function About() {
         </p>
         <a href={orcid} rel="me" className="under">
           ORCID · {orcidId}
-          <ArrowUpRight size={17} />
+          <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </div>
     </article>

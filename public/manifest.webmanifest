@@ -1,0 +1,22 @@
+{
+  "name": "Gökhan Tekyıldırım — geekhan",
+  "short_name": "geekhan",
+  "description": "Gökhan Tekyıldırım’ın kişisel sayfası, nöroşirürji araştırmaları ve açık kaynak yazılım projeleri.",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6ef",
+  "theme_color": "#f8f6ef",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

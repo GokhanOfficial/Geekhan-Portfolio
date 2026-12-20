@@ -2,23 +2,55 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import {
+  breadcrumbList,
   email,
   github,
   githubHandle,
   orcid,
   orcidId,
+  pageGraph,
   pageHead,
+  pagePaths,
+  personId,
+  routeMeta,
+  siteUrl,
   telegram,
   telegramHandle,
+  websiteId,
 } from "@/data/site";
-import { useLang } from "@/lib/lang";
+import { useLang, type Lang } from "@/lib/lang";
+
+export function contactHead(lang: Lang) {
+  const path = pagePaths.contact[lang];
+  const url = siteUrl + path;
+  const { title, description } = routeMeta.contact[lang];
+  return {
+    ...pageHead("contact", lang),
+    scripts: [
+      pageGraph(lang, [
+        {
+          "@type": "ContactPage",
+          "@id": url + "#contactpage",
+          url,
+          name: title,
+          description,
+          inLanguage: lang === "tr" ? "tr-TR" : "en-US",
+          isPartOf: { "@id": websiteId },
+          breadcrumb: { "@id": url + "#breadcrumb" },
+          mainEntity: { "@id": personId },
+        },
+        breadcrumbList("contact", lang),
+      ]),
+    ],
+  };
+}
 
 export const Route = createFileRoute("/iletisim")({
-  head: () => pageHead("/iletisim"),
+  head: () => contactHead("tr"),
   component: Contact,
 });
 
-function Contact() {
+export function Contact() {
   const tr = useLang().lang === "tr";
   const [result, setResult] = useState<"idle" | "done" | "error">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -77,7 +109,7 @@ function Contact() {
           onClick={copy}
           aria-label={tr ? "Adresi kopyala" : "Copy address"}
         >
-          {result === "done" ? <Check /> : <Copy />}
+          {result === "done" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         </button>
         <small role="status" data-state={result}>
           {result === "done"
@@ -100,7 +132,7 @@ function Contact() {
           <a key={name} href={href} rel="me">
             <span>{name}</span>
             {handle}
-            <ArrowUpRight />
+            <ArrowUpRight aria-hidden="true" />
           </a>
         ))}
       </div>

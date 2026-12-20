@@ -1,7 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://geekhan.com/</loc></url>
-  <url><loc>https://geekhan.com/hakkimda</loc></url>
-  <url><loc>https://geekhan.com/projeler</loc></url>
-  <url><loc>https://geekhan.com/iletisim</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://geekhan.com/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://geekhan.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://geekhan.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geekhan.com/" />
+  </url>
+  <url>
+    <loc>https://geekhan.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://geekhan.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://geekhan.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geekhan.com/" />
+  </url>
+  <url>
+    <loc>https://geekhan.com/hakkimda</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://geekhan.com/hakkimda" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://geekhan.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geekhan.com/hakkimda" />
+  </url>
+  <url>
+    <loc>https://geekhan.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://geekhan.com/hakkimda" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://geekhan.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geekhan.com/hakkimda" />
+  </url>
+  <url>
+    <loc>https://geekhan.com/projeler</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://geekhan.com/projeler" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://geekhan.com/en/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geekhan.com/projeler" />
+  </url>
+  <url>
+    <loc>https://geekhan.com/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://geekhan.com/projeler" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://geekhan.com/en/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geekhan.com/projeler" />
+  </url>
+  <url>
+    <loc>https://geekhan.com/iletisim</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://geekhan.com/iletisim" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://geekhan.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geekhan.com/iletisim" />
+  </url>
+  <url>
+    <loc>https://geekhan.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://geekhan.com/iletisim" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://geekhan.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geekhan.com/iletisim" />
+  </url>
 </urlset>

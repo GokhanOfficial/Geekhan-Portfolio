@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://geekhan.com/sitemap.xml
+Agentmap: https://geekhan.com/.well-known/ai-catalog.json

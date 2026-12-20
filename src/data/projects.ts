@@ -15,7 +15,8 @@ export type Project = {
   name: string;
   icon: LucideIcon;
   live?: string;
-  repo: string;
+  repo?: string;
+  programmingLanguage?: string | string[];
   text: Record<Lang, string>;
 };
 
@@ -24,6 +25,7 @@ export const projects: Project[] = [
     name: "BeyinMaketi",
     icon: Brain,
     repo: github + "/BeyinMaketi",
+    programmingLanguage: "Python",
     text: {
       tr: "FreeSurfer korteks yüzeyini A4’e basılıp katlanabilen üç boyutlu bir beyin maketine dönüştüren Python aracı. Kesim şablonlarını, 30 adımlı kurulum rehberini ve anatomi haritasını birlikte üretiyor.",
       en: "A Python tool that turns the FreeSurfer cortical surface into a printable 3D papercraft brain model. It generates A4 cutout sheets, a 30-step assembly guide and an anatomy map.",
@@ -44,6 +46,7 @@ export const projects: Project[] = [
     icon: HardDrive,
     live: drive,
     repo: github + "/telegramdrive",
+    programmingLanguage: "Go",
     text: {
       tr: "Telegram kanallarını arka uç olarak kullanan, Go ile yazdığım kişisel bulut sürücü. Web arayüzünün yanında S3 uyumlu API ve WebDAV desteğiyle rclone ve medya oynatıcılarla doğrudan çalışıyor.",
       en: "A self-hosted cloud drive written in Go that uses Telegram channels for storage. Alongside its web UI, it exposes S3-compatible and WebDAV endpoints for rclone and media players.",
@@ -63,7 +66,7 @@ export const projects: Project[] = [
     name: "CaloriX",
     icon: Apple,
     live: "https://calorix.geekhan.com",
-    repo: github + "/CaloriX",
+    programmingLanguage: "Dart",
     text: {
       tr: "Öğünleri tek tek yazmak yerine fotoğraftan veya kısa nottan tanıyan kişisel beslenme günlüğü. Kalori, makro ve su takibini Android için Flutter uygulamasıyla bir araya getiriyor.",
       en: "A personal nutrition diary that logs meals from a photo or short note instead of manual entry. Tracks daily calories, macros and water intake in a Flutter app for Android.",
@@ -84,6 +87,7 @@ export const projects: Project[] = [
     icon: FileText,
     live: "https://distilla.geekhan.com",
     repo: github + "/Distilla",
+    programmingLanguage: ["Rust", "Svelte"],
     text: {
       tr: "PDF, Office belgeleri, görsel, ses ve video dosyalarını temiz Markdown notlarına ve baskıya hazır A4 PDF özetlerine dönüştüren, Rust ve Svelte ile yazdığım hafif çalışma alanı.",
       en: "A lightweight workspace built with Rust and Svelte that turns PDFs, Office files, images, audio and video into clean Markdown notes and print-ready A4 PDF summaries.",

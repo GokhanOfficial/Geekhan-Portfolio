@@ -68,6 +68,23 @@
   unicode-range: U+0100-0130, U+0132-0151, U+0154-017F, U+0180-024F, U+1E00-1EFF;
 }
 
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 88%;
+  ascent-override: 108%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("DejaVu Sans");
+  size-adjust: 102%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {
@@ -110,8 +127,19 @@ img {
   --primary-foreground: #fff;
   --rule: #27221935;
   --accent: #da4623;
-  --serif: "Instrument Serif", Georgia, serif;
+  --serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
   --gutter: clamp(24px, 6.6vw, 112px);
+  --logo-t0: #ffffff;
+  --logo-t1: #dce8ff;
+  --logo-l0: #2a5bd0;
+  --logo-l1: #13235a;
+  --logo-r0: #33b6fb;
+  --logo-r1: #1a6ce6;
+  --logo-glow: #2fdc9c;
+  --logo-rim: #86abf0;
+  --logo-core: #0fb57c;
+  --logo-word: #16213f;
+  --logo-dot: #2166d1;
 }
 .dark {
   color-scheme: dark;
@@ -122,6 +150,17 @@ img {
   --primary-foreground: #211d19;
   --rule: #f3e8ce40;
   --accent: #ff744c;
+  --logo-t0: #1a3479;
+  --logo-t1: #0c183d;
+  --logo-l0: #ffffff;
+  --logo-l1: #b9d3ff;
+  --logo-r0: #93e2ff;
+  --logo-r1: #2f97ff;
+  --logo-glow: #34e0a1;
+  --logo-rim: #8fb4ff;
+  --logo-core: #34e0a1;
+  --logo-word: #f3f6fc;
+  --logo-dot: #62a6ff;
 }
 body {
   margin: 0;
@@ -129,6 +168,7 @@ body {
   color: var(--foreground);
   font:
     500 16px/1.6 "Plus Jakarta Sans",
+    "Plus Jakarta Sans Fallback",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   min-height: 100svh;
@@ -144,6 +184,17 @@ body::after {
   contain: strict;
   opacity: 0.45;
   background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAgMAAADXB5lNAAAADFBMVEUAAAAAAAAAAAAAAAA16TeWAAAABHRSTlMACRIc0LdxiQAABEtJREFUeNoBQAS/+wAJUMBR3h6WDKjMpBhO5phXAOYS4Z/Zb5cBc/gotySWSwoARDF21u8UhQEIbXfQ78DhXQDbTAF/cc7vWQg0EHEOmbbgAMGYaeIYGmbg4JnwEnSiUtUAcbZM16UeiuCYOs2MbKK7lwDbKe/dKGVBz39Q1xN79+bbACahXU+8fPK9287dMN0ueu4AMJAUVx6RgvRILiPO3b+ktwDjnaqEffwna7rqRhXoZmGCAHC/ksPBYTf7gWFRP4axnFkABrO7w6BIfnzuhvsyozxvGQC8FjEx6/d1Lorfr5dy/cYzAB06y7Bkw2CKtdU3XuOTrucAx6jg5lkLJK1aboxeMjrhyQA7ELBftz4n2KOTEJUVklkEAJhhw+NLD88JGu8H3vy6nAMAJI7KhdKJyGqFxB/moFC/+QAsuHBlqD12MzL+MnjHzpkGAJRlR/pz6IvCg820yEfaviIAOmGtLk4pbVSCdVzntbb71QCOCG3HjOckiUt8CXJgfDFsAJ0g86Ikkp9TJEr4aKL/n6MANoKvey4ORxGsesbpB8rbRADcopZFcrQv8Y+VwZZomYVgAAnOt7B/2atictQvWl/sPWAAvg2uMaPhOpcBvWnrso45NwBQTt3xb56taae6j5iLtaRRAEOxH9qBHT2CK95J5KX4xeQAt6ikOeKV3vU4BWxzN844QwCAy17/GHUL9eZDFAxPUZplAOh8u9t1nPdmOEsF2hTXa+oAvOaxS5Z3r9l0ANRHjwwo0ABWrL1gP8E+BeCGFyXtINLiAPb3JCd6AuhH8CLLxdatHuwAp3GO7tp5627hTePZnz/IGQA7Al72MsGrez4gIVb3Xx/FAIGnLvK2GGGffdeWyNf/9BgAmfCjcY6MW1UpqhyVZ9vw6wDg43eqeAwfNZiiTnAcXCNxAMCp1B5fQTuWGJeHxwp+cAkADvxiFstEzJBHpmC4j42YEAATtTZ6IFM6jJp7VMYjhfGBAOwcNauuRRH7J7gYZGyk9MQABXiAdIMfz2WtG/C3U765JACOUWHlaJecBTJZgUiypfmXAKUxk2GkslKA/f7NcIoJ0LMAdCXqQ9Iy0FjL+NucvmELTwDeMTVUzWg+szUCu/G3OToqALFusd+EtFRMmvBvemIxVbAA1Gr7nsKjKqlTk6/GeljZhgBuqzDTsVvZOYOVx//BiQWkAOQrtuXFUSOAA/LUsnCDWbkAN5ANAnrBKsAWuKT+/RE/eAB88KGN7QfTmh9Pz4w8Ceh7ALBKoHclN2MPcPVO9utelaUAi+wNBmkksdj+CdltFM6WLQAYuJR8lqnC1LOi8mBBccTgAAYb/4wAii/NXmhAyZ1WRMgAh6UhvprSXpv6xJYA0ttnOABXV4dKRvwin4t68dSVYeP1AMRURnIf11mx9B0cDT43420ALkA24eut9urR0eHB8Jg+HwAZFJEu9Aql8nCiv28yNbiYf7IRAQXzYJoAAAAASUVORK5CYII=");
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .skip-link {
   position: fixed;
@@ -213,16 +264,10 @@ figcaption > * {
   height: clamp(80px, 10.5svh, 102px);
   border-bottom: 1px solid var(--rule);
 }
-.brand img {
+.brand svg {
   width: 142px;
+  height: auto;
   filter: grayscale(1) contrast(1.13);
-}
-.brand img + img,
-.dark .brand img:first-child {
-  display: none;
-}
-.dark .brand img + img {
-  display: block;
 }
 nav {
   gap: clamp(22px, 3vw, 54px);
@@ -251,10 +296,12 @@ nav a[aria-current]::before {
   line-height: 1;
   font-weight: 600;
 }
+.settings > div a,
 .settings > div button {
   padding: 12px 6px;
 }
 .settings [aria-pressed="false"],
+.settings > div a:not([aria-current]),
 .settings span {
   color: var(--muted-foreground);
   font-weight: 500;
@@ -262,6 +309,7 @@ nav a[aria-current]::before {
 .settings span {
   opacity: 0.55;
 }
+.settings > div a:hover,
 .settings button:hover {
   color: var(--primary);
 }
@@ -845,7 +893,7 @@ footer div {
     padding-top: 17px;
     flex-wrap: wrap;
   }
-  .brand img {
+  .brand svg {
     width: 125px;
   }
   nav {

@@ -13,6 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as HakkimdaRouteImport } from './routes/hakkimda'
 import { Route as IletisimRouteImport } from './routes/iletisim'
 import { Route as ProjelerRouteImport } from './routes/projeler'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnAboutRouteImport } from './routes/en/about'
+import { Route as EnContactRouteImport } from './routes/en/contact'
+import { Route as EnProjectsRouteImport } from './routes/en/projects'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +38,46 @@ const ProjelerRoute = ProjelerRouteImport.update({
   path: '/projeler',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/en/about',
+  path: '/en/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnContactRoute = EnContactRouteImport.update({
+  id: '/en/contact',
+  path: '/en/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnProjectsRoute = EnProjectsRouteImport.update({
+  id: '/en/projects',
+  path: '/en/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/hakkimda': typeof HakkimdaRoute
   '/iletisim': typeof IletisimRoute
   '/projeler': typeof ProjelerRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/projects': typeof EnProjectsRoute
+  '/en/': typeof EnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/hakkimda': typeof HakkimdaRoute
   '/iletisim': typeof IletisimRoute
   '/projeler': typeof ProjelerRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/projects': typeof EnProjectsRoute
+  '/en': typeof EnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +85,42 @@ export interface FileRoutesById {
   '/hakkimda': typeof HakkimdaRoute
   '/iletisim': typeof IletisimRoute
   '/projeler': typeof ProjelerRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/projects': typeof EnProjectsRoute
+  '/en/': typeof EnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/hakkimda' | '/iletisim' | '/projeler'
+  fullPaths:
+    | '/'
+    | '/hakkimda'
+    | '/iletisim'
+    | '/projeler'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/projects'
+    | '/en/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/hakkimda' | '/iletisim' | '/projeler'
-  id: '__root__' | '/' | '/hakkimda' | '/iletisim' | '/projeler'
+  to:
+    | '/'
+    | '/hakkimda'
+    | '/iletisim'
+    | '/projeler'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/projects'
+    | '/en'
+  id:
+    | '__root__'
+    | '/'
+    | '/hakkimda'
+    | '/iletisim'
+    | '/projeler'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/projects'
+    | '/en/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +128,10 @@ export interface RootRouteChildren {
   HakkimdaRoute: typeof HakkimdaRoute
   IletisimRoute: typeof IletisimRoute
   ProjelerRoute: typeof ProjelerRoute
+  EnAboutRoute: typeof EnAboutRoute
+  EnContactRoute: typeof EnContactRoute
+  EnProjectsRoute: typeof EnProjectsRoute
+  EnIndexRoute: typeof EnIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +164,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjelerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/en/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/contact': {
+      id: '/en/contact'
+      path: '/en/contact'
+      fullPath: '/en/contact'
+      preLoaderRoute: typeof EnContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/projects': {
+      id: '/en/projects'
+      path: '/en/projects'
+      fullPath: '/en/projects'
+      preLoaderRoute: typeof EnProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +200,10 @@ const rootRouteChildren: RootRouteChildren = {
   HakkimdaRoute: HakkimdaRoute,
   IletisimRoute: IletisimRoute,
   ProjelerRoute: ProjelerRoute,
+  EnAboutRoute: EnAboutRoute,
+  EnContactRoute: EnContactRoute,
+  EnProjectsRoute: EnProjectsRoute,
+  EnIndexRoute: EnIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

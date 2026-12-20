@@ -51,17 +51,18 @@ export function Anatomy() {
       setState("fallback");
     }
 
-    async function init() {
+    function isConstrainedNetwork() {
+      const conn = (
+        navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+      ).connection;
+      return Boolean(
+        conn?.saveData || conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g",
+      );
+    }
+
+    async function init(gl: WebGL2RenderingContext) {
       if (import.meta.env.SSR || loading) return;
       loading = true;
-      // A browser may expose the WebGL2 type but refuse a context. Probe the
-      // actual canvas before downloading either the renderer or the MRI mesh.
-      const gl = target.getContext("webgl2", {
-        alpha: true,
-        antialias: window.devicePixelRatio < 1.5,
-        powerPreference: "low-power",
-      });
-      if (!gl) return fallback();
       const [{ mountAnatomy }, data] = await Promise.all([
         import("@/lib/anatomy"),
         loadBrainGeometry(signal),
@@ -72,6 +73,20 @@ export function Anatomy() {
       scene.current = ctrl;
       if (ctrl.software) setPaused(true);
       setState("ready");
+    }
+
+    let idleHandle: number | null = null;
+    let timerHandle: ReturnType<typeof setTimeout> | null = null;
+
+    function cancelDeferred() {
+      if (idleHandle !== null && typeof cancelIdleCallback === "function") {
+        cancelIdleCallback(idleHandle);
+        idleHandle = null;
+      }
+      if (timerHandle !== null) {
+        clearTimeout(timerHandle);
+        timerHandle = null;
+      }
     }
 
     function onContextLost(e: Event) {
@@ -97,18 +112,41 @@ export function Anatomy() {
     }
 
     function start() {
-      void init().catch(() => {
-        if (!signal.aborted) fallback();
+      if (typeof WebGL2RenderingContext === "undefined" || isConstrainedNetwork()) {
+        fallback();
+        return;
+      }
+      // Probe the actual canvas synchronously before deferring the heavy 3D bundle
+      // and MRI mesh download so unsupported contexts fall back without network work.
+      const gl = target.getContext("webgl2", {
+        alpha: true,
+        antialias: window.devicePixelRatio < 1.5,
+        powerPreference: "low-power",
       });
+      if (!gl) {
+        fallback();
+        return;
+      }
+      const launch = () => {
+        if (signal.aborted) return;
+        void init(gl).catch(() => {
+          if (!signal.aborted) fallback();
+        });
+      };
+      if (typeof requestIdleCallback === "function") {
+        idleHandle = requestIdleCallback(launch, { timeout: 1200 });
+      } else {
+        timerHandle = setTimeout(launch, 150);
+      }
     }
 
     target.addEventListener("webglcontextlost", onContextLost, { signal });
     target.addEventListener("webglcontextrestored", onContextRestored, { signal });
-    if (typeof WebGL2RenderingContext === "undefined") fallback();
-    else start();
+    start();
 
     return () => {
       controller.abort();
+      cancelDeferred();
       if (restoreTimer) clearTimeout(restoreTimer);
       reduce.removeEventListener("change", motion);
       scene.current?.dispose();
@@ -152,17 +190,9 @@ export function Anatomy() {
           className="round motion-toggle"
           onClick={() => setPaused(!paused)}
           aria-pressed={paused}
-          aria-label={
-            paused
-              ? tr
-                ? "Hareketi başlat"
-                : "Play motion"
-              : tr
-                ? "Hareketi durdur"
-                : "Pause motion"
-          }
+          aria-label={tr ? "Hareketi duraklat" : "Pause motion"}
         >
-          {paused ? <Play size={14} /> : <Pause size={14} />}
+          {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
         </button>
       </div>
       <figure ref={plate} className="anatomy" aria-label={ready ? label : undefined}>
@@ -178,8 +208,11 @@ export function Anatomy() {
           <img
             className="still"
             src="/anatomy/print.webp"
+            srcSet="/anatomy/print-480.webp 480w, /anatomy/print.webp 959w"
+            sizes="(max-width: 800px) 92vw, 528px"
             width="959"
             height="908"
+            fetchPriority="high"
             decoding="async"
             alt={label}
           />
@@ -282,8 +315,13 @@ export function Anatomy() {
               </button>
             ) : (
               <span>
-                <MoveHorizontal size={18} />
+                <MoveHorizontal size={18} aria-hidden="true" />
                 {tr ? "Sürükleyerek döndür" : "Drag to rotate"}
+                <span className="sr-only">
+                  {tr
+                    ? " (ok tuşlarıyla döndür, Home veya 0 ile sıfırla)"
+                    : " (use arrow keys to rotate, Home or 0 to reset)"}
+                </span>
               </span>
             )}
           </figcaption>

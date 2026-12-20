@@ -1,5 +1,7 @@
 import "./lib/error-capture";
 
+import { canonicalRouteSet } from "./data/site";
+import { AGENT_DISCOVERY_LINK_HEADER, handleAgentReadyRequest } from "./lib/agent-ready";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -16,6 +18,50 @@ async function getServerEntry(): Promise<ServerEntry> {
     );
   }
   return serverEntryPromise;
+}
+
+const SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
+  ["x-content-type-options", "nosniff"],
+  ["referrer-policy", "strict-origin-when-cross-origin"],
+  ["x-frame-options", "DENY"],
+  ["permissions-policy", "camera=(), microphone=(), geolocation=()"],
+];
+
+function appendVary(headers: Headers, value: string) {
+  const existing = headers.get("vary");
+  if (!existing) {
+    headers.set("vary", value);
+    return;
+  }
+  const parts = existing.split(",").map((p) => p.trim().toLowerCase());
+  if (!parts.includes(value.toLowerCase())) {
+    headers.set("vary", `${existing}, ${value}`);
+  }
+}
+
+function withHardenedHeaders(response: Response): Response {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of SECURITY_HEADERS) {
+    if (!headers.has(name)) headers.set(name, value);
+  }
+  if (response.status >= 400 && !headers.has("x-robots-tag")) {
+    headers.set("x-robots-tag", "noindex, nofollow");
+  }
+  const contentType = headers.get("content-type") ?? "";
+  if (response.status === 200 && contentType.includes("text/html")) {
+    if (!headers.has("cache-control")) {
+      headers.set("cache-control", "public, max-age=0, must-revalidate");
+    }
+    appendVary(headers, "Accept");
+    if (!headers.has("link")) {
+      headers.set("link", AGENT_DISCOVERY_LINK_HEADER);
+    }
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 // h3 swallows in-handler throws into a normal 500 Response with body
@@ -44,25 +90,49 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+function resolveCanonicalRedirect(pathname: string): string | null {
+  const collapsed = pathname.replace(/^\/+/, "/");
+  const stripped = collapsed.length > 1 ? collapsed.replace(/\/+$/, "") || "/" : collapsed;
+  const candidate = stripped.toLowerCase();
+  if (canonicalRouteSet.has(candidate) && pathname !== candidate) {
+    return candidate;
+  }
+  return null;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
-    // One canonical URL per page: strip trailing slashes with a permanent redirect
-    // (the router's own redirect is a temporary 307).
-    if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
-      url.pathname = url.pathname.replace(/\/+$/, "") || "/";
-      return new Response(null, { status: 308, headers: { location: url.pathname + url.search } });
+    // One canonical URL per known page: normalize case, repeated leading slashes,
+    // and trailing slashes in a single permanent redirect without redirecting unknown 404 paths
+    // or ever emitting protocol-relative Location headers.
+    const canonical = resolveCanonicalRedirect(url.pathname);
+    if (canonical) {
+      return withHardenedHeaders(
+        new Response(null, { status: 308, headers: { location: canonical + url.search } }),
+      );
     }
+
+    // Handle agent discovery manifests, read-only JSON API, stateless Streamable HTTP MCP,
+    // and Markdown content negotiation (Accept: text/markdown) before TanStack Start's HTML-only handler.
+    const agentResponse = await handleAgentReadyRequest(request, url);
+    if (agentResponse) {
+      return withHardenedHeaders(agentResponse);
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return withHardenedHeaders(normalized);
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return withHardenedHeaders(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     }
   },
 };
