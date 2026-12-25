@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Contact, contactHead } from "../iletisim";
+import { Contact } from "@/components/pages/ContactPage";
+import { contactHead } from "@/data/heads";
 
 export const Route = createFileRoute("/en/contact")({
   head: () => contactHead("en"),
