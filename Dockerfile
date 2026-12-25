@@ -1,8 +1,8 @@
 # --- Build stage ---
 FROM oven/bun:1 AS build
 WORKDIR /app
-COPY package.json bun.lock* bunfig.toml ./
-RUN bun install --frozen-lockfile || bun install
+COPY package.json bun.lock bunfig.toml ./
+RUN bun install --frozen-lockfile
 COPY . .
 # Build a standalone Node server instead of the default Cloudflare target
 ENV NITRO_PRESET=node-server

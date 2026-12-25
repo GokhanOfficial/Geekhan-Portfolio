@@ -14,25 +14,8 @@
     "test:watch": "vitest"
   },
   "overrides": {
-    "shell-quote": "1.11.0",
-    "js-yaml": "4.3.2",
-    "launch-editor": "2.14.2",
-    "nanoid": "3.3.18",
-    "source-map-js": "1.2.2",
     "minimatch@3.1.5": {
-      "brace-expansion": "1.1.20"
-    },
-    "minimatch@10.2.6": {
-      "brace-expansion": "5.0.11"
-    },
-    "@tanstack/router-generator": {
-      "zod": "4.6.6"
-    },
-    "@tanstack/router-plugin": {
-      "zod": "4.6.6"
-    },
-    "@tanstack/start-plugin-core": {
-      "zod": "4.6.6"
+      "brace-expansion": "1.1.21"
     }
   },
   "dependencies": {

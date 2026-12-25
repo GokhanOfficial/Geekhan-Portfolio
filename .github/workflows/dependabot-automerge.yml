@@ -35,7 +35,7 @@ jobs:
           BASE: ${{ github.event.repository.default_branch }}
           SHA: ${{ github.event.workflow_run.head_sha }}
           BRANCH: ${{ github.event.workflow_run.head_branch }}
-          # Repoda test yok, yalnız image derlemesi bekleniyor: yalnız patch otomatik birleşir.
+          # image.yml testleri, lint'i ve derlemeyi bekliyor; politika: yalnız patch otomatik birleşir.
           OTOMATIK_TURLER: "patch"
           IMAGE_WORKFLOW: "image.yml"
         run: |

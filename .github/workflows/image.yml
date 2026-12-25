@@ -2,7 +2,8 @@ name: image
 
 # Image GitHub'da derlenir ve GHCR'a basılır; sunucu derlemez, hazır image'ı çeker.
 # - main'e her push: yeni image (latest + sha etiketi)
-# - pull request (Dependabot dahil): yalnız derleme denemesi, push yok
+# - pull request (Dependabot dahil): yalnız kontrol ve derleme denemesi, push yok
+# - image, tip kontrolü + lint + testler geçmeden derlenmez ve yayımlanmaz
 # - aylık: önbelleksiz yeniden derleme, taban image ve işletim sistemi paketleri tazelenir
 on:
   push:
@@ -22,7 +23,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.x # Dockerfile'daki oven/bun:1 ile aynı
+
+      - run: bun install --frozen-lockfile
+      - run: bunx tsc --noEmit -p .
+      - run: bun run lint
+      - run: bun run test
+
   build:
+    needs: check
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
