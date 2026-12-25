@@ -2,10 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vitest";
 import { canonicalRoutes, siteUrl } from "@/data/site";
-import { homeHead } from "@/routes/index";
-import { aboutHead } from "@/routes/hakkimda";
-import { projectsHead } from "@/routes/projeler";
-import { contactHead } from "@/routes/iletisim";
+import { aboutHead, contactHead, homeHead, projectsHead } from "@/data/heads";
 
 const routeHeads = [
   { path: "/", head: homeHead("tr"), expectedType: "WebPage", ogType: "website", locale: "tr_TR" },
